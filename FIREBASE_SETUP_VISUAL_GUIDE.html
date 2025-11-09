@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Setup - Visual Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff4e6 100%);
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        h1 {
+            color: #e91e63;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #ff9800;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        .step {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff0f5 0%, #fff8f0 100%);
+            border-radius: 15px;
+            border-left: 5px solid #e91e63;
+        }
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #e91e63, #ff9800);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+        .step-title {
+            display: inline-block;
+            font-size: 1.5em;
+            color: #e91e63;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .step-content {
+            margin-top: 20px;
+            line-height: 1.8;
+            padding-left: 55px;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        .highlight {
+            background: #fff59d;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 5px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .link-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #e91e63, #ff9800);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: transform 0.2s;
+        }
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.3);
+        }
+        ul {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        .checkbox-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e91e63, #ff9800);
+            width: 0%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Firebase Setup Guide</h1>
+        <div class="subtitle">Delight Bakery - Complete Setup Instructions</div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0%</div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step">
+            <span class="step-number">1</span>
+            <span class="step-title">Open Firebase Console</span>
+            <div class="step-content">
+                <p>Click the button below to open Firebase Console:</p>
+                <a href="https://console.firebase.google.com/" target="_blank" class="link-button">
+                    🔗 Open Firebase Console
+                </a>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="step1" onchange="updateProgress()">
+                    <label for="step1">I have opened Firebase Console</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+            <span class="step-number">2</span>
+            <span class="step-title">Create New Project</span>
+            <div class="step-content">
+                <p>In Firebase Console:</p>
+                <ul>
+                    <li>Click <span class="highlight">"Add project"</span> or <span class="highlight">"Create a project"</span></li>
+                    <li>Enter project name: <span class="highlight">Delight-Bakery</span></li>
+                    <li>Click "Continue"</li>
+                    <li>Disable Google Analytics (optional for now)</li>
+                    <li>Click "Create project"</li>
+                    <li>Wait for setup to complete (usually 30 seconds)</li>
+                    <li>Click "Continue"</li>
+                </ul>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="step2" onchange="updateProgress()">
+                    <label for="step2">Firebase project created successfully</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+            <span class="step-number">3</span>
+            <span class="step-title">Add Android App</span>
+            <div class="step-content">
+                <p>In your Firebase project:</p>
+                <ul>
+                    <li>Click the <span class="highlight">Android icon</span> (robot icon) on the main page</li>
+                    <li>Enter Android package name: <span class="highlight">com.example.cakefac</span></li>
+                    <li>App nickname (optional): <strong>Delight Bakery</strong></li>
+                    <li>Debug signing certificate SHA-1: <strong>Skip for now</strong></li>
+                    <li>Click "Register app"</li>
+                </ul>
+                <div class="warning">
+                    ⚠️ Make sure the package name is exactly: <strong>com.example.cakefac</strong>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="step3" onchange="updateProgress()">
+                    <label for="step3">Android app registered in Firebase</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step">
+            <span class="step-number">4</span>
+            <span class="step-title">Download google-services.json</span>
+            <div class="step-content">
+                <p>This is a critical step:</p>
+                <ul>
+                    <li>Click <span class="highlight">"Download google-services.json"</span></li>
+                    <li>Save the file to your Downloads folder</li>
+                    <li>Copy the file to this exact location:</li>
+                </ul>
+                <div class="code-block">
+C:\Users\roxsu\StudioProjects\cakefac\android\app\google-services.json
+                </div>
+                <div class="warning">
+                    ⚠️ <strong>IMPORTANT:</strong> The file must be in the <strong>android\app\</strong> folder,
+                    NOT just the <strong>android\</strong> folder!
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="step4" onchange="updateProgress()">
+                    <label for="step4">google-services.json file placed in android\app\ folder</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step">
+            <span class="step-number">5</span>
+            <span class="step-title">Enable Authentication</span>
+            <div class="step-content">
+                <p>In Firebase Console sidebar:</p>
+                <ul>
+                    <li>Click <span class="highlight">"Authentication"</span> (or "Build" → "Authentication")</li>
+                    <li>Click <span class="highlight">"Get started"</span></li>
+                    <li>Click on <span class="highlight">"Sign-in method"</span> tab</li>
+                    <li>Find "Email/Password" in the list</li>
+                    <li>Click on "Email/Password"</li>
+                    <li>Toggle the <span class="highlight">"Enable"</span> switch to ON</li>
+                    <li>Click "Save"</li>
+                </ul>
+                <div class="success">
+                    ✅ Users will now be able to register and login with email/password!
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="step5" onchange="updateProgress()">
+                    <label for="step5">Email/Password authentication enabled</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step">
+            <span class="step-number">6</span>
+            <span class="step-title">Create Firestore Database</span>
+            <div class="step-content">
+                <p>In Firebase Console sidebar:</p>
+                <ul>
+                    <li>Click <span class="highlight">"Firestore Database"</span> (or "Build" → "Firestore Database")</li>
+                    <li>Click <span class="highlight">"Create database"</span></li>
+                    <li>Select <span class="highlight">"Start in test mode"</span> (for development)</li>
+                    <li>Click "Next"</li>
+                    <li>Choose Cloud Firestore location (select closest to you, e.g., asia-southeast1)</li>
+                    <li>Click "Enable"</li>
+                    <li>Wait for database creation (usually 1-2 minutes)</li>
+                </ul>
+                <div class="success">
+                    ✅ Firestore will store user profiles and app data!
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="step6" onchange="updateProgress()">
+                    <label for="step6">Firestore Database created</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="step">
+            <span class="step-number">7</span>
+            <span class="step-title">Run Setup Scripts</span>
+            <div class="step-content">
+                <p>Now that Firebase Console setup is complete, run the setup scripts:</p>
+                <div class="code-block">
+# Option 1: Run the automated setup script
+cd C:\Users\roxsu\StudioProjects\cakefac
+setup_firebase_part1.bat
+
+# Then after completing Firebase Console steps:
+setup_firebase_part2.bat
+                </div>
+                <p><strong>OR manually run these commands:</strong></p>
+                <div class="code-block">
+# 1. Get dependencies
+flutter pub get
+
+# 2. Clean project
+flutter clean
+
+# 3. Install Firebase CLI (if Node.js is installed)
+npm install -g firebase-tools
+
+# 4. Install FlutterFire CLI
+dart pub global activate flutterfire_cli
+
+# 5. Login to Firebase
+firebase login
+
+# 6. Configure Firebase for your Flutter app
+flutterfire configure
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="step7" onchange="updateProgress()">
+                    <label for="step7">Setup scripts executed successfully</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 8 -->
+        <div class="step">
+            <span class="step-number">8</span>
+            <span class="step-title">Test Your App</span>
+            <div class="step-content">
+                <p>Time to see your app in action!</p>
+                <div class="code-block">
+# Make sure emulator is running or device is connected
+flutter devices
+
+# Run the app
+flutter run
+                </div>
+                <p><strong>Test the following:</strong></p>
+                <ul>
+                    <li>✅ App launches without errors</li>
+                    <li>✅ Login page displays with pink/orange theme</li>
+                    <li>✅ Click "Sign Up" and register a new user</li>
+                    <li>✅ After registration, you're automatically logged in</li>
+                    <li>✅ Dashboard shows with your name in the AppBar</li>
+                    <li>✅ User info is displayed (name, email, phone)</li>
+                    <li>✅ Logout button works</li>
+                    <li>✅ Can login again with registered credentials</li>
+                </ul>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="step8" onchange="updateProgress()">
+                    <label for="step8">App tested and working!</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 9 -->
+        <div class="step">
+            <span class="step-number">9</span>
+            <span class="step-title">Verify in Firebase Console</span>
+            <div class="step-content">
+                <p>Check that everything is working in Firebase:</p>
+                <ul>
+                    <li>Go to <strong>Authentication</strong> → <strong>Users</strong></li>
+                    <li>You should see your registered user(s) listed</li>
+                    <li>Go to <strong>Firestore Database</strong> → <strong>Data</strong></li>
+                    <li>You should see a <span class="highlight">"users"</span> collection</li>
+                    <li>Click on the collection to see user documents with name, email, phone</li>
+                </ul>
+                <div class="success">
+                    ✅ If you can see your user data in both Authentication and Firestore,
+                    everything is working perfectly!
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="step9" onchange="updateProgress()">
+                    <label for="step9">Verified user data in Firebase Console</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Step -->
+        <div class="step" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-left-color: #28a745;">
+            <span class="step-number" style="background: linear-gradient(135deg, #28a745, #20c997);">✓</span>
+            <span class="step-title" style="color: #28a745;">Setup Complete!</span>
+            <div class="step-content">
+                <h3>🎉 Congratulations! Your Delight Bakery app is ready!</h3>
+                <p><strong>What's working now:</strong></p>
+                <ul>
+                    <li>✅ Firebase Authentication (Email/Password)</li>
+                    <li>✅ User Registration with data storage</li>
+                    <li>✅ User Login</li>
+                    <li>✅ User Dashboard with name in AppBar</li>
+                    <li>✅ Firestore Database for user profiles</li>
+                    <li>✅ Auto-login on app restart</li>
+                    <li>✅ Logout functionality</li>
+                    <li>✅ Beautiful pink/orange bakery theme</li>
+                </ul>
+                <p><strong>Next features to implement:</strong></p>
+                <ul>
+                    <li>🎂 Add cake listings from Firestore</li>
+                    <li>👨‍💼 Create admin panel</li>
+                    <li>📝 Implement cake details page</li>
+                    <li>🛒 Add shopping cart</li>
+                    <li>📦 Order management system</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const total = checkboxes.length;
+            const percentage = Math.round((checked / total) * 100);
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+
+            if (percentage === 100) {
+                progressBar.textContent = '🎉 Complete! ' + percentage + '%';
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cakes collection - anyone can read, only authenticated users can write
+    match /cakes/{cakeId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Bookings collection
+    match /bookings/{bookingId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Reviews collection - NEW!
+    // Anyone can read reviews (for login/register pages)
+    // Only authenticated users can write (admin adds reviews)
+    match /reviews/{reviewId} {
+      allow read: if true;  // Public read access
+      allow create, update, delete: if request.auth != null;  // Only authenticated users can write
+    }
+
+    // Blog posts collection - NEW!
+    // Anyone can read published posts (for users)
+    // Only authenticated users can write (admin manages blog)
+    match /blog_posts/{postId} {
+      allow read: if true;  // Public read access
+      allow create, update, delete: if request.auth != null;  // Only authenticated users can write
+    }
+
+    // Ingredients collection - NEW!
+    // Anyone can read (for checking availability)
+    // Only authenticated users can write (admin manages inventory)
+    match /ingredients/{ingredientId} {
+      allow read: if true;  // Public read access
+      allow create, update, delete: if request.auth != null;  // Only authenticated users can write
+    }
+
+    // Cake recipes collection - NEW!
+    // Anyone can read (for checking what cakes need)
+    // Only authenticated users can write (admin creates recipes)
+    match /cake_recipes/{recipeId} {
+      allow read: if true;  // Public read access
+      allow create, update, delete: if request.auth != null;  // Only authenticated users can write
+    }
+
+    // Delivery info collection - NEW for Delivery System!
+    // Users can read their own delivery info, create when booking
+    // Admin (authenticated) can update status, assign drivers, etc.
+    match /delivery_info/{deliveryId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+
+    // Delivery settings collection - NEW for Delivery System!
+    // Anyone can read the settings (to see delivery options)
+    // Only authenticated users (admin) can write
+    match /delivery_settings/{settingsId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}

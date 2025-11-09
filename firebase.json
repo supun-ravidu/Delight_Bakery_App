@@ -1,0 +1,29 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "delightbakery-5eaea",
+          "appId": "1:219745733143:android:b0548c9ab48f3106a0aa52",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "delightbakery-5eaea",
+          "configurations": {
+            "android": "1:219745733143:android:b0548c9ab48f3106a0aa52",
+            "ios": "1:219745733143:ios:df42858077105a00a0aa52",
+            "macos": "1:219745733143:ios:df42858077105a00a0aa52",
+            "web": "1:219745733143:web:172d0684fd431cc6a0aa52"
+          }
+        }
+      }
+    }
+  }
+}
+
